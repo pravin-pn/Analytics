@@ -1,0 +1,5 @@
+id,date,division,status,amount
+A,2027-01-04,North,posted,100
+B,2027-01-05,North,posted,-10
+C,2027-01-06,South,posted,60
+D,2027-01-07,South,void,40
