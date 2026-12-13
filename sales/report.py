@@ -21,6 +21,12 @@ def weekly(rows):
 
 
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--division', choices=['North', 'South'])
+    division = parser.parse_args().division
     with Path(__file__).with_name('ledger.csv').open() as source:
         result = weekly(csv.DictReader(source))
+    if division:
+        result = {key: value for key, value in result.items() if key[1] == division}
     print(result, 'Total', sum(result.values()))
